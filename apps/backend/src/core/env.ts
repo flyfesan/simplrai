@@ -6,6 +6,7 @@ const serverEnvSchema = z.object({
     .enum([`development`, `production`, `test`])
     .default(`development`),
   PORT: z.coerce.number().int().positive().default(3000),
+  HOST: z.string().min(1).default(`0.0.0.0`),
   DATABASE_URL: z.string().min(1, `DATABASE_URL is required`),
 });
 
