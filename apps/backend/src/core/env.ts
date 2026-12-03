@@ -1,0 +1,43 @@
+import { z } from "zod";
+import { ServerError } from "./errors";
+
+const serverEnvSchema = z.object({
+  NODE_ENV: z
+    .enum([`development`, `production`, `test`])
+    .default(`development`),
+  PORT: z.coerce.number().int().positive().default(3000),
+  DATABASE_URL: z.string().min(1, `DATABASE_URL is required`),
+});
+
+export type ServerEnv = z.infer<typeof serverEnvSchema>;
+
+function lazy<T>(loader: () => T): () => T {
+  let cached: { value: T } | null = null;
+
+  return function getCached(): T {
+    if (cached === null) {
+      cached = { value: loader() };
+    }
+    return cached.value;
+  };
+}
+
+function loadServerEnv(): ServerEnv {
+  const parsed = serverEnvSchema.safeParse(process.env);
+  if (!parsed.success) {
+    const details = parsed.error.issues
+      .map(function formatIssue(issue) {
+        return `${issue.path.join(`.`)}: ${issue.message}`;
+      })
+      .join(`\n`);
+
+    throw new ServerError(`Invalid environment variables:\n${details}`, {
+      statusCode: 500,
+      code: `INVALID_ENV`,
+    });
+  }
+
+  return parsed.data;
+}
+
+export const getServerEnv = lazy(loadServerEnv);
