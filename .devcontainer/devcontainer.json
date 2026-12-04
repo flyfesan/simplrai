@@ -2,11 +2,18 @@
   "name": "simplrai",
   "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
   "features": {
-    // "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1.10.3": {},
     "ghcr.io/devcontainers/features/git:1": {}
   },
-  "forwardPorts": [3000, 5432],
-  "postCreateCommand": "if [ -f package.json ]; then npm install; fi",
+  "remoteUser": "root",
+  "runArgs": [
+    "--name",
+    "simplrai"
+  ],
+  "forwardPorts": [
+    3000,
+    5432
+  ],
   "customizations": {
     "vscode": {
       "settings": {
@@ -15,7 +22,10 @@
           "source.fixAll.eslint": "always"
         },
         "eslint.useFlatConfig": true,
-        "eslint.validate": ["javascript", "typescript"]
+        "eslint.validate": [
+          "javascript",
+          "typescript"
+        ]
       },
       "extensions": [
         "dbaeumer.vscode-eslint",
@@ -23,6 +33,5 @@
         "ms-azuretools.vscode-docker"
       ]
     }
-  },
-  "remoteUser": "root"
+  }
 }
