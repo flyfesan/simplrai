@@ -1,10 +1,7 @@
-import Fastify from "fastify";
-import { getServerEnv } from "./core/env";
-import { registerRoutes } from "./router";
+import { buildApp } from "@/app";
+import { getServerEnv } from "@/core/env";
 
-const app = Fastify({ logger: true });
-
-registerRoutes(app);
+const app = await buildApp();
 
 const { PORT, HOST } = getServerEnv();
 await app.listen({ port: PORT, host: HOST });

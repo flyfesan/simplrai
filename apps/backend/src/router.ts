@@ -1,8 +1,8 @@
 import type { FastifyInstance } from "fastify";
-import { handleGetHealth } from "./api/health";
-import { handleCreateMessage } from "./api/messages";
+import { handleGetHealth } from "@/api/health";
+import { SessionRouter } from "@/api/session";
 
-export function registerRoutes(app: FastifyInstance): void {
+export async function registerRoutes(app: FastifyInstance): Promise<void> {
   app.get(`/health`, handleGetHealth);
-  app.post(`/messages`, handleCreateMessage);
+  await app.register(SessionRouter, { prefix: `/session` });
 }

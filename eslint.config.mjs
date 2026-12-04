@@ -26,6 +26,18 @@ export default defineConfig(
     rules: {
       "@stylistic/quotes": ["error", "backtick"],
       "func-style": ["error", "declaration"],
+      "no-restricted-imports": [
+        "error",
+        {
+          patterns: [
+            {
+              group: ["./*", "../*"],
+              message:
+                "Relative imports are not allowed; use absolute '@/*' path aliases instead.",
+            },
+          ],
+        },
+      ],
       "no-restricted-syntax": [
         "error",
         {

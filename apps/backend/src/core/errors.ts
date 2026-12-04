@@ -1,3 +1,5 @@
+import { StatusCodes } from "http-status-codes";
+
 export type ServerErrorOptions = {
   statusCode?: number;
   code?: string;
@@ -14,7 +16,7 @@ export class ServerError extends Error {
       options?.cause !== undefined ? { cause: options.cause } : undefined,
     );
     this.name = `ServerError`;
-    this.statusCode = options?.statusCode ?? 500;
+    this.statusCode = options?.statusCode ?? StatusCodes.INTERNAL_SERVER_ERROR;
     this.code = options?.code ?? `INTERNAL_SERVER_ERROR`;
   }
 }

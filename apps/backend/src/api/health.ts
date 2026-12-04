@@ -1,10 +1,11 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
-import { getHealthStatus } from "../services/health";
+import { StatusCodes } from "http-status-codes";
+import { getHealthStatus } from "@/services/health";
 
 export function handleGetHealth(
   _request: FastifyRequest,
   reply: FastifyReply,
 ): FastifyReply {
   const result = getHealthStatus();
-  return reply.status(200).send(result);
+  return reply.status(StatusCodes.OK).send(result);
 }

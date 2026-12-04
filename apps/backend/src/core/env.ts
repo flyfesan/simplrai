@@ -1,5 +1,6 @@
+import { StatusCodes } from "http-status-codes";
 import { z } from "zod";
-import { ServerError } from "./errors";
+import { ServerError } from "@/core/errors";
 
 const serverEnvSchema = z.object({
   NODE_ENV: z
@@ -8,6 +9,7 @@ const serverEnvSchema = z.object({
   PORT: z.coerce.number().int().positive().default(3000),
   HOST: z.string().min(1).default(`0.0.0.0`),
   DATABASE_URL: z.string().min(1, `DATABASE_URL is required`),
+  ENVIRONMENT: z.literal([`test`, `prod`, `dev`]).default(`dev`),
 });
 
 export type ServerEnv = z.infer<typeof serverEnvSchema>;
@@ -33,7 +35,7 @@ function loadServerEnv(): ServerEnv {
       .join(`\n`);
 
     throw new ServerError(`Invalid environment variables:\n${details}`, {
-      statusCode: 500,
+      statusCode: StatusCodes.INTERNAL_SERVER_ERROR,
       code: `INVALID_ENV`,
     });
   }

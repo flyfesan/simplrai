@@ -5,6 +5,7 @@
   "scripts": {
     "dev:backend": "pnpm --filter @simplrai/backend dev",
     "build:backend": "pnpm --filter @simplrai/backend build",
+    "test:backend": "pnpm --filter @simplrai/backend test",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },
